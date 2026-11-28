@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: taskmanager-merge
+    env: docker
+    region: oregon
+    plan: free
+    dockerfilePath: TaskManagerAPI/Dockerfile
+    dockerContext: TaskManagerAPI
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: Jwt__Key
+        value: TaskManagerAPI_SuperSecret_2024_FullStackProject!@#$%^&*()_+
+      - key: Jwt__Issuer
+        value: TaskManagerAPI
+      - key: Jwt__Audience
+        value: TaskManagerAPI
+      - key: ConnectionStrings__DefaultConnection
+        value: postgresql://neondb_owner:npg_YXncy6mK4liU@ep-patient-block-bdxlxc2k-pooler.c-8.us-east-2.aws.neon.tech/neondb?channel_binding=require&sslmode=require
